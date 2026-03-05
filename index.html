@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support S922 - The Bean New Deal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #2B2D42;
+            background: #F8F9FA;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 60px rgba(30,58,95,0.08);
+        }
+
+        /* Header */
+        .header {
+            background: #1e3a5f;
+            color: white;
+            padding: 40px 40px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header::before {
+            display: none;
+        }
+        .bean-silhouette {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 120px;
+            line-height: 1;
+            opacity: 1;
+            pointer-events: none;
+        }
+        .header h1 {
+            font-size: 30px;
+            margin-bottom: 6px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            position: relative;
+        }
+        .header .act-name {
+            font-size: 14px;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 4px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            position: relative;
+        }
+        .header .bill-number {
+            font-size: 14px;
+            opacity: 0.65;
+            margin-bottom: 20px;
+            font-weight: 400;
+            position: relative;
+        }
+        .deadline {
+            background: #C17817;
+            color: white;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 12px;
+            display: inline-block;
+            border-radius: 5px;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            position: relative;
+            border: none;
+        }
+        .color-bar {
+            height: 4px;
+            background: #C17817;
+        }
+
+        /* Content */
+        .content { padding: 28px 40px 40px; }
+        .section { margin-bottom: 24px; }
+        .section h2 {
+            font-size: 15px;
+            color: #2B2D42;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        /* Boxes */
+        .box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .box h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .box p, .box ol {
+            font-size: 13px;
+            color: #4b5563;
+        }
+        .box ol { margin-left: 18px; }
+        .box li { margin-bottom: 4px; }
+
+        .box-green {
+            background: #F8F9FA;
+            border: 1px solid #dee2e6;
+        }
+        .box-green h3 { color: #2B2D42; }
+        .box-green ol { color: #2B2D42; }
+
+        .box-teal {
+            background: #F8F9FA;
+            border: 1px solid #dee2e6;
+        }
+        .box-teal h3 { color: #2B2D42; }
+
+        .box-amber {
+            background: #FFFDF7;
+            border: none;
+            border-left: 4px solid #E9C46A;
+        }
+        .box-amber h3 { color: #2B2D42; }
+        .box-amber p { color: #2B2D42; }
+
+        .resident-note {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #2B2D42;
+            font-weight: 600;
+            background: #FFFDF7;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: none;
+            border-left: 4px solid #E9C46A;
+        }
+
+        .find-legislator-link {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #2B2D42;
+            font-weight: 600;
+            background: #F8F9FA;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+        .find-legislator-link a {
+            color: #1e3a5f;
+            text-decoration: none;
+            border-bottom: 1px solid #1e3a5f;
+        }
+        .find-legislator-link a:hover {
+            color: #1e3a5f;
+            border-bottom-color: #1e3a5f;
+        }
+
+        .email-addr {
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 12px;
+            color: #1e3a5f;
+            word-break: break-all;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        /* Inputs */
+        input, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 13px;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #1e3a5f;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(30,58,95,0.1);
+        }
+        textarea {
+            min-height: 320px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2B2D42;
+            font-size: 13px;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        /* Email template tabs */
+        .template-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 12px;
+            background: #f0ebe4;
+            border-radius: 10px;
+            padding: 4px;
+        }
+        .template-tab {
+            flex: 1;
+            padding: 12px 14px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: #7a6b5a;
+            border-radius: 8px;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        .tab-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .tab-desc {
+            display: block;
+            font-size: 11px;
+            font-weight: 400;
+            margin-top: 3px;
+            opacity: 0.75;
+        }
+        .template-tab.active {
+            background: white;
+            color: #2B2D42;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .template-tab:hover:not(.active) {
+            background: rgba(255,255,255,0.5);
+        }
+
+        /* Template tips */
+        .template-tips {
+            background: #fef9f0;
+            border: 1px solid #f0dfc0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 12px;
+            color: #5a4a3a;
+            line-height: 1.6;
+            margin-bottom: 4px;
+        }
+        .template-tips-details {
+            margin-bottom: 4px;
+        }
+        .template-tips-details summary {
+            font-size: 12px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 8px 0;
+            font-weight: 600;
+        }
+        .template-tips-details summary:hover { color: #4a5568; }
+        .template-tips strong { color: #1e3a5f; }
+        .template-tips ul {
+            margin: 6px 0 0 16px;
+            padding: 0;
+        }
+        .template-tips li { margin-bottom: 3px; }
+
+        /* Step banners */
+        .step-banner {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 8px 14px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+        .step-1 {
+            background: #4a5568;
+            color: #fff;
+        }
+        .step-2 {
+            background: #4a5568;
+            color: #fff;
+        }
+        .step-bonus {
+            background: #4a5568;
+            color: #fff;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+        .btn::before {
+            content: '\2709';
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn-primary { background: #1e3a5f; color: white; box-shadow: 0 0 0 2.5px rgba(0,163,224,0.45); }
+        .btn-primary:hover { background: #152d4a; box-shadow: 0 0 0 3.5px rgba(0,163,224,0.65); }
+        .btn-teal { background: #1e3a5f; color: white; box-shadow: 0 0 0 2.5px rgba(0,163,224,0.45); }
+        .btn-teal:hover { background: #152d4a; box-shadow: 0 0 0 3.5px rgba(0,163,224,0.65); }
+        .btn-amber {
+            background: #C17817;
+            color: white;
+            display: inline-block;
+            width: auto;
+        }
+        .btn-amber:hover { background: #a86510; }
+
+        /* Priority banner */
+        /* Contact cards */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .contact-card {
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-card:hover {
+            border-color: #1e3a5f;
+            box-shadow: 0 2px 8px rgba(30,58,95,0.08);
+        }
+        .contact-card.sponsor {
+            background: #FFFDF7;
+            border-color: #E9C46A;
+        }
+        .contact-card.sponsor:hover {
+            border-color: #C17817;
+        }
+        .contact-card.emailed {
+            background: #e8f5e9;
+            border-color: #2e7d32;
+            border-width: 2px;
+        }
+        .contact-card.emailed .btn-primary {
+            background: #2e7d32;
+            cursor: default;
+        }
+        .contact-card.emailed .btn-primary::before { content: '\2713'; font-weight: 900; }
+        .contact-card.emailed .btn-primary:hover { background: #2e7d32; transform: none; box-shadow: none; }
+        .contact-card h3 {
+            font-size: 14px;
+            color: #2B2D42;
+            margin-bottom: 2px;
+            font-weight: 600;
+        }
+        .contact-card .role {
+            font-size: 12px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+        .contact-card .email {
+            font-size: 12px;
+            color: #4b5563;
+            word-break: break-word;
+            font-family: 'SF Mono', Monaco, monospace;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .contact-card .email-text { flex: 1; min-width: 0; }
+        .sponsor-badge {
+            display: inline-block;
+            background: #1e3a5f;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .cosponsor-badge {
+            display: inline-block;
+            background: #C17817;
+            color: white;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .note {
+            font-size: 11px;
+            color: #2B2D42;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        /* Expandable */
+        .expandable-section {
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            animation: subtlePulse 2.5s ease-in-out 3;
+        }
+        @keyframes subtlePulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(193,120,23,0); }
+            50% { box-shadow: 0 0 0 4px rgba(193,120,23,0.2); }
+        }
+        .expandable-header {
+            background: #f1f5f9;
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+        .expandable-header:hover { background: #e2e8f0; }
+        .expandable-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #4a5568;
+        }
+        .expandable-header .expand-cta {
+            font-size: 12px;
+            color: #64748b;
+            font-weight: 600;
+        }
+        .expandable-section.expanded .expand-cta { display: none; }
+        .expandable-icon {
+            font-size: 18px;
+            color: #64748b;
+            transition: transform 0.3s;
+            animation: bounceDown 1.5s ease-in-out 3;
+        }
+        @keyframes bounceDown {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+        .expandable-section.expanded .expandable-icon { transform: rotate(180deg); animation: none; }
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s;
+        }
+        .expandable-section.expanded .expandable-content { max-height: 5000px; }
+        .expandable-section.expanded { animation: none; }
+        .expandable-inner { padding: 20px; }
+
+        /* Key facts */
+        .key-facts ul {
+            margin-left: 18px;
+            color: #4b5563;
+            font-size: 13px;
+        }
+        .key-facts li { margin-bottom: 6px; }
+        .key-facts li strong { color: #2B2D42; }
+
+        /* Local rep section */
+        .local-rep-section {
+            background: #F8F9FA;
+            border: 2px solid #dee2e6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .local-rep-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2B2D42;
+            margin-bottom: 6px;
+        }
+        .local-rep-section p {
+            font-size: 13px;
+            color: #4b5563;
+            margin-bottom: 12px;
+        }
+        .local-rep-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .local-rep-inputs .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Resources */
+        .resources {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+        }
+        .resources h3 {
+            color: #2B2D42;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .resources ul { list-style: none; color: #4b5563; font-size: 13px; }
+        .resources li {
+            margin-bottom: 6px;
+            padding-left: 18px;
+            position: relative;
+        }
+        .resources li:before {
+            content: '\2192';
+            position: absolute;
+            left: 0;
+            color: #C17817;
+        }
+        .resources a {
+            color: #1e3a5f;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .resources a:hover { border-bottom-color: #C17817; }
+
+        /* Credit */
+        .credit {
+            text-align: center;
+            padding: 20px 40px;
+            font-size: 12px;
+            color: #9ca3af;
+            border-top: 1px solid #e5e7eb;
+        }
+        .credit a {
+            color: #1e3a5f;
+            text-decoration: none;
+        }
+        .credit a:hover { text-decoration: underline; }
+
+        /* Toast */
+        .success-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e3a5f;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            display: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .success-toast.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(80px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .header { padding: 32px 20px 28px; }
+            .header h1 { font-size: 24px; }
+            .bean-silhouette { right: 6px; opacity: 1; font-size: 70px; }
+            .header h1, .header .act-name, .header .bill-number { padding-right: 60px; }
+            .content { padding: 24px 20px 32px; }
+            .contacts-grid { grid-template-columns: 1fr; }
+            .local-rep-inputs { grid-template-columns: 1fr; }
+            .success-toast { left: 20px; right: 20px; }
+            .credit { padding: 16px 20px; }
+            .template-tab { padding: 10px 8px; }
+            .tab-label { font-size: 12px; }
+            .tab-desc { font-size: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="bean-silhouette">&#x1FAD8;</div>
+            <h1>Support the Bean New Deal</h1>
+            <div class="act-name">S922 &mdash; An Act Relative to a Bean New Deal</div>
+            <div class="bill-number">Massachusetts Senate Bill &mdash; Plant-Based Protein in Public Institutions</div>
+            <div class="deadline">In Senate Ways &amp; Means Committee &mdash; Action Needed Now</div>
+        </div>
+        <div class="color-bar"></div>
+
+        <div class="content">
+            <div class="box box-green">
+                <h3>How This Works</h3>
+                <ol>
+                    <li>Enter your name (and optionally your address) below</li>
+                    <li>Review the email templates &mdash; customize with your own reasons for supporting the bill</li>
+                    <li><strong>Step 1:</strong> Email the Committee Chair</li>
+                    <li><strong>Step 2:</strong> Email your own Senator</li>
+                    <li><strong>Bonus:</strong> Thank the sponsors and email committee members</li>
+                </ol>
+                <p class="resident-note">Testimony from Massachusetts residents is the most impactful! Including your address helps but is optional.</p>
+            </div>
+
+            <div class="section">
+                <h2>Your Info</h2>
+                <div class="input-group">
+                    <input type="text" id="name" autocomplete="name" placeholder="Enter your full name">
+                </div>
+                <div class="input-group" style="display:flex;gap:8px;">
+                    <input type="text" id="street" autocomplete="address-line1" placeholder="Street address (optional)" style="flex:2;">
+                    <input type="text" id="city" autocomplete="address-level2" placeholder="City/Town" style="flex:1;">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Email Templates</h2>
+                <p style="font-size:13px;color:#6b7280;margin-bottom:12px;">Templates are ready to send as-is. Personalize if you'd like, or just scroll down and hit send.</p>
+                <div class="template-tabs">
+                    <button class="template-tab active" onclick="switchTemplate('chair')">
+                        <span class="tab-label">Email to Committee Chair</span>
+                        <span class="tab-desc">Ask the Chair to report S922 favorably</span>
+                    </button>
+                    <button class="template-tab" onclick="switchTemplate('senator')">
+                        <span class="tab-label">Email to Your Senator</span>
+                        <span class="tab-desc">Ask your senator to push S922 through committee</span>
+                    </button>
+                </div>
+                <details class="template-tips-details">
+                    <summary>Tips for personalizing (optional)</summary>
+                    <div class="template-tips" id="templateTips"></div>
+                </details>
+                <div class="input-group" style="margin-top: 16px;">
+                    <label for="subject">Subject Line:</label>
+                    <input type="text" id="subject" value="Support for S922 - An Act Relative to a Bean New Deal">
+                </div>
+                <div class="input-group">
+                    <label for="body">Email Body (personalize with your own reasons):</label>
+                    <textarea id="body"></textarea>
+                </div>
+            </div>
+
+            <!-- STEP 1: Committee Chair -->
+            <div class="section" id="chairSection">
+                <div class="step-banner step-1">Step 1 &mdash; Email the Committee Chair</div>
+                <h2>Senate Committee on Ways &amp; Means &mdash; Chair</h2>
+                <p style="font-size: 13px; color: #6b7280; margin-bottom: 14px;">S922 must pass through this committee. The Chair has the most influence over whether the bill gets a favorable report.</p>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <h3>Sen. Michael J. Rodrigues</h3>
+                        <div class="role">Committee Chair</div>
+                        <div class="email"><span class="email-text">Michael.Rodrigues@masenate.gov</span></div>
+                        <button class="btn btn-primary" onclick="emailChair()">Email the Chair</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Your Own Senator -->
+            <div class="section" id="ownSenatorSection">
+                <div class="step-banner step-2">Step 2 &mdash; Email Your Own Senator</div>
+                <div class="local-rep-section">
+                    <p>Ask your senator to encourage their colleagues to push S922 through the Senate Committee on Ways and Means. <a href="https://malegislature.gov/Search/FindMyLegislator" target="_blank" style="color:#1e3a5f;font-weight:600;">Look up yours here</a> if you're not sure.</p>
+                    <div style="margin-bottom:12px;">
+                        <label for="senatorSelect">Your Senator</label>
+                        <div style="display:flex;gap:8px;">
+                            <select id="senatorSelect" style="flex:1;padding:10px 14px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;background:#fafafa;font-family:inherit;"></select>
+                            <button class="btn btn-primary" style="width:auto;white-space:nowrap;" onclick="emailSelectedLegislator('senator')">Email</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:12px;">
+                        <label for="repSelect">Your Representative</label>
+                        <div style="display:flex;gap:8px;">
+                            <select id="repSelect" style="flex:1;padding:10px 14px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;background:#fafafa;font-family:inherit;"></select>
+                            <button class="btn btn-primary" style="width:auto;white-space:nowrap;" onclick="emailSelectedLegislator('rep')">Email</button>
+                        </div>
+                    </div>
+                    <details style="margin-top:8px;">
+                        <summary style="cursor:pointer;font-size:12px;color:#6b7280;">Or enter manually</summary>
+                        <div style="margin-top:10px;">
+                            <div class="local-rep-inputs">
+                                <div>
+                                    <label for="localTitle">Title</label>
+                                    <select id="localTitle" style="width:100%;padding:10px 14px;border:1px solid #d1d5db;border-radius:6px;font-size:13px;background:#fafafa;font-family:inherit;">
+                                        <option value="Senator">Senator</option>
+                                        <option value="Representative">Representative</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="localLastName">Last Name</label>
+                                    <input type="text" id="localLastName" placeholder="e.g. Smith">
+                                </div>
+                                <div class="full-width">
+                                    <label for="localEmail">Their Email</label>
+                                    <input type="email" id="localEmail" placeholder="e.g. First.Last@masenate.gov">
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="emailLocalRep()">Email Your Legislator</button>
+                        </div>
+                    </details>
+                </div>
+            </div>
+
+            <!-- KEEP GOING: Sponsors, Committee, Vice Chairs -->
+            <div class="section">
+                <div class="step-banner step-bonus">Keep Going &mdash; More People to Email</div>
+                <p style="font-size:13px;color:#6b7280;margin-bottom:18px;">Steps 1 and 2 are the most important. If you have time, emailing these people adds even more pressure.</p>
+            </div>
+
+            <div class="section">
+                <h2>Bill Sponsor &amp; Cosponsors</h2>
+                <p style="font-size: 13px; color: #6b7280; margin-bottom: 14px;">Thank these legislators for championing the Bean New Deal!</p>
+                <div class="contacts-grid">
+                    <div class="contact-card sponsor">
+                        <h3>Sen. Cynthia Stone Creem</h3>
+                        <div class="role">Norfolk and Middlesex</div>
+                        <div class="email"><span class="email-text">Cynthia.Creem@masenate.gov</span></div>
+                        <span class="sponsor-badge">Primary Sponsor of S922</span>
+                        <div class="note">Thank her for filing and championing this bill!</div>
+                        <button class="btn btn-primary" onclick="emailSponsor()">Email Sen. Creem</button>
+                    </div>
+                    <div class="contact-card sponsor">
+                        <h3>Sen. Dylan A. Fernandes</h3>
+                        <div class="role">Plymouth and Barnstable</div>
+                        <div class="email"><span class="email-text">dylan.fernandes@masenate.gov</span></div>
+                        <span class="cosponsor-badge">Cosponsor</span>
+                        <button class="btn btn-primary" onclick="emailCosponsor(0)">Email Sen. Fernandes</button>
+                    </div>
+                    <div class="contact-card sponsor">
+                        <h3>Sen. John F. Keenan</h3>
+                        <div class="role">Norfolk and Plymouth</div>
+                        <div class="email"><span class="email-text">John.Keenan@masenate.gov</span></div>
+                        <span class="cosponsor-badge">Cosponsor</span>
+                        <button class="btn btn-primary" onclick="emailCosponsor(1)">Email Sen. Keenan</button>
+                    </div>
+                    <div class="contact-card sponsor">
+                        <h3>Sen. James B. Eldridge</h3>
+                        <div class="role">Middlesex and Worcester</div>
+                        <div class="email"><span class="email-text">James.Eldridge@masenate.gov</span></div>
+                        <span class="cosponsor-badge">Cosponsor</span>
+                        <button class="btn btn-primary" onclick="emailCosponsor(2)">Email Sen. Eldridge</button>
+                    </div>
+                    <div class="contact-card sponsor">
+                        <h3>Sen. Michael O. Moore</h3>
+                        <div class="role">Second Worcester</div>
+                        <div class="email"><span class="email-text">Michael.Moore@masenate.gov</span></div>
+                        <span class="cosponsor-badge">Cosponsor</span>
+                        <button class="btn btn-primary" onclick="emailCosponsor(3)">Email Sen. Moore</button>
+                    </div>
+                    <div class="contact-card sponsor">
+                        <h3>Rep. Sally P. Kerans</h3>
+                        <div class="role">13th Essex</div>
+                        <div class="email"><span class="email-text">Sally.Kerans@mahouse.gov</span></div>
+                        <span class="cosponsor-badge">Cosponsor</span>
+                        <button class="btn btn-primary" onclick="emailCosponsor(4)">Email Rep. Kerans</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" id="leadershipSection">
+                <h2>Committee Vice Chairs</h2>
+                <p style="font-size: 13px; color: #6b7280; margin-bottom: 14px;">The Vice Chairs also have significant influence on whether the bill moves forward.</p>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <h3>Sen. Joanne M. Comerford</h3>
+                        <div class="role">Vice Chair</div>
+                        <div class="email"><span class="email-text">Jo.Comerford@masenate.gov</span></div>
+                        <button class="btn btn-primary" onclick="emailContact('leadership', 0)">Email Sen. Comerford</button>
+                    </div>
+                    <div class="contact-card">
+                        <h3>Sen. Paul R. Feeney</h3>
+                        <div class="role">Assistant Vice Chair</div>
+                        <div class="email"><span class="email-text">paul.feeney@masenate.gov</span></div>
+                        <button class="btn btn-primary" onclick="emailContact('leadership', 1)">Email Sen. Feeney</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <p style="font-size:14px;color:#2B2D42;font-weight:700;margin-bottom:14px;">Email committee members individually for the most impact:</p>
+                <div class="expandable-section" id="committeeMembers">
+                    <div class="expandable-header" onclick="toggleExpand('committeeMembers')">
+                        <div>
+                            <h3>Senate Ways &amp; Means Committee Members</h3>
+                            <span class="expand-cta">Click to expand &mdash; 15 senators to email</span>
+                        </div>
+                        <span class="expandable-icon">&#9660;</span>
+                    </div>
+                    <div class="expandable-content"><div class="expandable-inner">
+                        <div class="contacts-grid">
+                            <div class="contact-card"><h3>Sen. Michael D. Brady</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Michael.Brady@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 0)">Email Sen. Brady</button></div>
+                            <div class="contact-card"><h3>Sen. Nick Collins</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Nick.Collins@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 1)">Email Sen. Collins</button></div>
+                            <div class="contact-card"><h3>Sen. Brendan P. Crighton</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">brendan.crighton@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 2)">Email Sen. Crighton</button></div>
+                            <div class="contact-card"><h3>Sen. John J. Cronin</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">John.Cronin@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 3)">Email Sen. Cronin</button></div>
+                            <div class="contact-card"><h3>Sen. Lydia Edwards</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Lydia.Edwards@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 4)">Email Sen. Edwards</button></div>
+                            <div class="contact-card"><h3>Sen. Adam Gomez</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Adam.Gomez@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 5)">Email Sen. Gomez</button></div>
+                            <div class="contact-card"><h3>Sen. Robyn K. Kennedy</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Robyn.Kennedy@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 6)">Email Sen. Kennedy</button></div>
+                            <div class="contact-card"><h3>Sen. Paul W. Mark</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Paul.Mark@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 7)">Email Sen. Mark</button></div>
+                            <div class="contact-card"><h3>Sen. Liz Miranda</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Liz.Miranda@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 8)">Email Sen. Miranda</button></div>
+                            <div class="contact-card"><h3>Sen. Jacob R. Oliveira</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Jacob.Oliveira@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 9)">Email Sen. Oliveira</button></div>
+                            <div class="contact-card"><h3>Sen. Pavel M. Payano</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Pavel.Payano@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 10)">Email Sen. Payano</button></div>
+                            <div class="contact-card"><h3>Sen. Michael F. Rush</h3><div class="role">Committee Member</div><div class="email"><span class="email-text">Mike.Rush@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 11)">Email Sen. Rush</button></div>
+                            <div class="contact-card"><h3>Sen. Patrick M. O'Connor</h3><div class="role">Ranking Minority Member</div><div class="email"><span class="email-text">Patrick.OConnor@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 12)">Email Sen. O'Connor</button></div>
+                            <div class="contact-card"><h3>Sen. Ryan C. Fattman</h3><div class="role">Minority Member</div><div class="email"><span class="email-text">Ryan.Fattman@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 13)">Email Sen. Fattman</button></div>
+                            <div class="contact-card"><h3>Sen. Kelly A. Dooner</h3><div class="role">Minority Member</div><div class="email"><span class="email-text">kelly.dooner@masenate.gov</span></div><button class="btn btn-primary" onclick="emailContact('committee', 14)">Email Sen. Dooner</button></div>
+                        </div>
+                    </div></div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="box box-amber" style="margin-bottom: 0;">
+                    <h3>Why This Bill Matters</h3>
+                    <ul class="key-facts" style="margin-left: 18px;">
+                        <li><strong>Plant-Based Protein Access:</strong> S922 would require public agencies and public higher education institutions to offer one or more plant-based protein sources at every meal they serve, including beans, lentils, tofu, and other nutritious options.</li>
+                        <li><strong>School Meals:</strong> The bill would support expanding plant-based protein options in National School Lunch Program meals and other school meals across Massachusetts.</li>
+                        <li><strong>Culinary Education:</strong> Culinary arts programs would be required to include plant-based protein education, preparing the next generation of chefs to offer diverse, sustainable menus.</li>
+                        <li><strong>Cost Savings:</strong> Research shows plant-based meals can be up to 30 percent cheaper to produce than meat-based ones, generating meaningful savings for schools, senior nutrition programs, and state-run facilities.</li>
+                        <li><strong>Public Health:</strong> Expanding access to plant-based protein is associated with lower rates of heart disease, diabetes, and other chronic conditions. This is a prescription for good health.</li>
+                        <li><strong>Environmental Impact:</strong> Plant-based foods require significantly less water, land, and energy to produce, and generate fewer greenhouse gas emissions than animal agriculture.</li>
+                        <li><strong>Choice, Not Mandate:</strong> S922 does not remove any options &mdash; it ensures that plant-based protein is available for those who want it, alongside existing choices.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="resources">
+                    <h3>Additional Resources</h3>
+                    <ul>
+                        <li><a href="https://malegislature.gov/Bills/194/S922.Html" target="_blank">Senate Bill S922 &mdash; Full Text</a></li>
+                        <li><a href="https://malegislature.gov/Bills/194/SD766" target="_blank">Senate Docket SD766 &mdash; Bill Details</a></li>
+                        <li><a href="https://malegislature.gov/Committees/Detail/S30" target="_blank">Senate Committee on Ways and Means</a></li>
+                        <li><a href="https://malegislature.gov/Search/FindMyLegislator" target="_blank">Find Your District Legislators</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div style="background:#F8F9FA;border-top:2px solid #dee2e6;padding:28px 40px;text-align:center;">
+            <p style="font-size:13px;color:#4b5563;margin-bottom:12px;max-width:520px;margin-left:auto;margin-right:auto;">S922 is currently in the <strong>Senate Committee on Ways and Means</strong> &mdash; the final committee before reps can vote on it. Now is the time to make your voice heard and help this bill move forward.</p>
+            <a href="https://malegislature.gov/Search/FindMyLegislator" target="_blank" style="background:#1e3a5f;color:white;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;text-decoration:none;display:inline-block;">Find Your Legislators</a>
+        </div>
+    </div>
+
+    <div class="success-toast" id="toast"></div>
+
+    <script>
+        const chair = { name: 'Michael Rodrigues', email: 'Michael.Rodrigues@masenate.gov', title: 'Senator' };
+
+        const leadership = [
+            { name: 'Joanne Comerford', email: 'Jo.Comerford@masenate.gov', title: 'Senator' },
+            { name: 'Paul Feeney', email: 'paul.feeney@masenate.gov', title: 'Senator' }
+        ];
+
+        const committee = [
+            { name: 'Michael Brady', email: 'Michael.Brady@masenate.gov', title: 'Senator' },
+            { name: 'Nick Collins', email: 'Nick.Collins@masenate.gov', title: 'Senator' },
+            { name: 'Brendan Crighton', email: 'brendan.crighton@masenate.gov', title: 'Senator' },
+            { name: 'John Cronin', email: 'John.Cronin@masenate.gov', title: 'Senator' },
+            { name: 'Lydia Edwards', email: 'Lydia.Edwards@masenate.gov', title: 'Senator' },
+            { name: 'Adam Gomez', email: 'Adam.Gomez@masenate.gov', title: 'Senator' },
+            { name: 'Robyn Kennedy', email: 'Robyn.Kennedy@masenate.gov', title: 'Senator' },
+            { name: 'Paul Mark', email: 'Paul.Mark@masenate.gov', title: 'Senator' },
+            { name: 'Liz Miranda', email: 'Liz.Miranda@masenate.gov', title: 'Senator' },
+            { name: 'Jacob Oliveira', email: 'Jacob.Oliveira@masenate.gov', title: 'Senator' },
+            { name: 'Pavel Payano', email: 'Pavel.Payano@masenate.gov', title: 'Senator' },
+            { name: 'Michael Rush', email: 'Mike.Rush@masenate.gov', title: 'Senator' },
+            { name: "Patrick O'Connor", email: 'Patrick.OConnor@masenate.gov', title: 'Senator' },
+            { name: 'Ryan Fattman', email: 'Ryan.Fattman@masenate.gov', title: 'Senator' },
+            { name: 'Kelly Dooner', email: 'kelly.dooner@masenate.gov', title: 'Senator' }
+        ];
+
+        const sponsor = { name: 'Cynthia Creem', email: 'Cynthia.Creem@masenate.gov', title: 'Senator' };
+
+        const cosponsors = [
+            { name: 'Dylan Fernandes', email: 'dylan.fernandes@masenate.gov', title: 'Senator' },
+            { name: 'John Keenan', email: 'John.Keenan@masenate.gov', title: 'Senator' },
+            { name: 'James Eldridge', email: 'James.Eldridge@masenate.gov', title: 'Senator' },
+            { name: 'Michael Moore', email: 'Michael.Moore@masenate.gov', title: 'Senator' },
+            { name: 'Sally Kerans', email: 'Sally.Kerans@mahouse.gov', title: 'Representative' }
+        ];
+
+        const contactGroups = { leadership, committee };
+
+        // Email templates
+        const chairTemplate = `Dear Senator Rodrigues,
+
+I am a Massachusetts resident writing to you as the Chair of the Senate Committee on Ways and Means.
+
+I am writing to ask that S922, An Act Relative to a Bean New Deal, be reported favorably out of the committee.
+
+This bill would require public institutions to offer plant-based protein options at every meal and would include plant-based education in culinary arts degree programs. These are practical, forward-thinking measures that I strongly support.
+
+Plant-based meals can be up to 30 percent cheaper to produce than meat-based ones, generating meaningful savings for schools, senior nutrition programs, and state-run facilities. Expanding access to plant-based protein is good for public health, good for the environment, and good for Massachusetts taxpayers.
+
+Thank you for your time and your service to the Commonwealth.
+
+Respectfully,
+[YOUR NAME]
+[ADDR_SIG]`;
+
+        const senatorTemplate = `Dear [Senator [LAST NAME]],
+
+I am your constituent and a Massachusetts resident. My address is [YOUR ADDRESS].
+
+I am writing to tell you that I support S922, An Act Relative to a Bean New Deal.
+
+This bill is currently in the Senate Committee on Ways and Means. I am asking you to please encourage your colleagues to push S922 successfully through this committee.
+
+S922 would require public institutions to offer plant-based protein options at every meal and would include plant-based education in culinary arts degree programs. These are sensible measures that would benefit public health, reduce costs, and help the environment.
+
+Plant-based meals can be up to 30 percent cheaper to produce than meat-based ones, and expanding access to nutritious plant-based protein is associated with lower rates of heart disease and other chronic conditions.
+
+Thank you for your time and for representing our community.
+
+Respectfully,
+[YOUR NAME]`;
+
+        let currentTemplate = 'chair';
+
+        function refreshTemplate() {
+            if (currentTemplate === 'chair') {
+                document.getElementById('body').value = replaceAddress(chairTemplate);
+                document.getElementById('subject').value = 'Support for S922 - An Act Relative to a Bean New Deal';
+            } else {
+                document.getElementById('body').value = replaceAddress(senatorTemplate);
+                document.getElementById('subject').value = 'Your Constituent Supports S922 - An Act Relative to a Bean New Deal';
+            }
+            updateTips();
+        }
+
+        function switchTemplate(type) {
+            currentTemplate = type;
+            document.querySelectorAll('.template-tab').forEach(t => t.classList.remove('active'));
+            event.target.closest('.template-tab').classList.add('active');
+            refreshTemplate();
+        }
+
+        function updateTips() {
+            const tips = document.getElementById('templateTips');
+            if (currentTemplate === 'chair') {
+                tips.innerHTML = '<strong>What to include in your email to the Chair:</strong><ul>' +
+                    '<li>Introduce yourself as an MA resident, and state your address</li>' +
+                    '<li>Say you are emailing him as the Chair of the Senate Committee on Ways and Means</li>' +
+                    '<li>Ask that S922 be reported favorably out of the committee</li>' +
+                    '<li>State what interests you about the bill (plant-based protein, culinary education)</li>' +
+                    '<li>Say why you support this &mdash; even one sentence helps</li>' +
+                    '</ul>';
+            } else {
+                tips.innerHTML = '<strong>What to include in your email to your Senator:</strong><ul>' +
+                    '<li>Introduce yourself as their constituent, and state your address</li>' +
+                    '<li>Tell them you support S922, An Act Relative to a Bean New Deal</li>' +
+                    '<li>Tell them the bill is currently in the Senate Committee on Ways and Means</li>' +
+                    '<li>Ask them to encourage their colleagues to push S922 through the committee</li>' +
+                    '<li>State what interests you and why you support it</li>' +
+                    '</ul>';
+            }
+        }
+
+        const allSenators = [
+            { name: 'Michael Barrett', email: 'Mike.Barrett@masenate.gov' },
+            { name: 'Michael Brady', email: 'Michael.Brady@masenate.gov' },
+            { name: 'William Brownsberger', email: 'William.Brownsberger@masenate.gov' },
+            { name: 'Nick Collins', email: 'Nick.Collins@masenate.gov' },
+            { name: 'Joanne Comerford', email: 'Jo.Comerford@masenate.gov' },
+            { name: 'Cynthia Creem', email: 'Cynthia.Creem@masenate.gov' },
+            { name: 'Brendan Crighton', email: 'brendan.crighton@masenate.gov' },
+            { name: 'John Cronin', email: 'John.Cronin@masenate.gov' },
+            { name: 'Julian Cyr', email: 'julian.cyr@masenate.gov' },
+            { name: 'Sal DiDomenico', email: 'Sal.DiDomenico@masenate.gov' },
+            { name: 'Kelly Dooner', email: 'kelly.dooner@masenate.gov' },
+            { name: 'William Driscoll', email: 'william.driscoll@masenate.gov' },
+            { name: 'Peter Durant', email: 'peter.durant@masenate.gov' },
+            { name: 'Lydia Edwards', email: 'Lydia.Edwards@masenate.gov' },
+            { name: 'James Eldridge', email: 'James.Eldridge@masenate.gov' },
+            { name: 'Ryan Fattman', email: 'Ryan.Fattman@masenate.gov' },
+            { name: 'Paul Feeney', email: 'paul.feeney@masenate.gov' },
+            { name: 'Dylan Fernandes', email: 'dylan.fernandes@masenate.gov' },
+            { name: 'Barry Finegold', email: 'Barry.Finegold@masenate.gov' },
+            { name: 'Cindy Friedman', email: 'Cindy.Friedman@masenate.gov' },
+            { name: 'Adam Gomez', email: 'Adam.Gomez@masenate.gov' },
+            { name: 'Patricia Jehlen', email: 'Patricia.Jehlen@masenate.gov' },
+            { name: 'John Keenan', email: 'John.Keenan@masenate.gov' },
+            { name: 'Robyn Kennedy', email: 'Robyn.Kennedy@masenate.gov' },
+            { name: 'Jason Lewis', email: 'Jason.Lewis@masenate.gov' },
+            { name: 'Joan Lovely', email: 'Joan.Lovely@masenate.gov' },
+            { name: 'Paul Mark', email: 'Paul.Mark@masenate.gov' },
+            { name: 'Liz Miranda', email: 'Liz.Miranda@masenate.gov' },
+            { name: 'Mark Montigny', email: 'Mark.Montigny@masenate.gov' },
+            { name: 'Michael Moore', email: 'Michael.Moore@masenate.gov' },
+            { name: "Patrick O'Connor", email: 'Patrick.OConnor@masenate.gov' },
+            { name: 'Jacob Oliveira', email: 'Jacob.Oliveira@masenate.gov' },
+            { name: 'Pavel Payano', email: 'Pavel.Payano@masenate.gov' },
+            { name: 'Rebecca Rausch', email: 'Becca.Rausch@masenate.gov' },
+            { name: 'Michael Rodrigues', email: 'Michael.Rodrigues@masenate.gov' },
+            { name: 'Michael Rush', email: 'Mike.Rush@masenate.gov' },
+            { name: 'Karen Spilka', email: 'Karen.Spilka@masenate.gov' },
+            { name: 'Bruce Tarr', email: 'Bruce.Tarr@masenate.gov' },
+            { name: 'John Velis', email: 'john.velis@masenate.gov' }
+        ];
+        const allReps = [
+            { name: 'James Arciero', email: 'James.Arciero@mahouse.gov' },
+            { name: 'James Arena-DeRosa', email: 'James.Arena-DeRosa@mahouse.gov' },
+            { name: 'Jennifer Balinsky Armini', email: 'Jennifer.Armini@mahouse.gov' },
+            { name: 'Shirley Arriaga', email: 'Shirley.Arriaga@mahouse.gov' },
+            { name: 'Brian Ashe', email: 'Brian.Ashe@mahouse.gov' },
+            { name: 'Bruce Ayers', email: 'Bruce.Ayers@mahouse.gov' },
+            { name: 'Michelle Badger', email: 'Michelle.Badger@mahouse.gov' },
+            { name: 'Christine Barber', email: 'Christine.Barber@mahouse.gov' },
+            { name: 'John Barrett', email: 'john.barrett@mahouse.gov' },
+            { name: 'Donald Berthiaume', email: 'Donald.Berthiaume@mahouse.gov' },
+            { name: 'David Biele', email: 'David.Biele@mahouse.gov' },
+            { name: 'Nicholas Boldyga', email: 'Nicholas.Boldyga@mahouse.gov' },
+            { name: 'Hannah Bowen', email: 'Hannah.Bowen@mahouse.gov' },
+            { name: 'Antonio Cabral', email: 'Antonio.Cabral@mahouse.gov' },
+            { name: 'Daniel Cahill', email: 'Daniel.Cahill@mahouse.gov' },
+            { name: 'Simon Cataldo', email: 'Simon.Cataldo@mahouse.gov' },
+            { name: 'Michael Chaisson', email: 'Michael.Chaisson@mahouse.gov' },
+            { name: 'Tackey Chan', email: 'Tackey.Chan@mahouse.gov' },
+            { name: 'Michelle Ciccolo', email: 'michelle.ciccolo@mahouse.gov' },
+            { name: 'Mike Connolly', email: 'Mike.Connolly@mahouse.gov' },
+            { name: 'Rob Consalvo', email: 'Rob.Consalvo@mahouse.gov' },
+            { name: 'Manny Cruz', email: 'Manny.Cruz@mahouse.gov' },
+            { name: 'Mark Cusack', email: 'Mark.Cusack@mahouse.gov' },
+            { name: 'Leigh Davis', email: 'Leigh.Davis@mahouse.gov' },
+            { name: 'Michael Day', email: 'Michael.Day@mahouse.gov' },
+            { name: 'Marjorie Decker', email: 'Marjorie.Decker@mahouse.gov' },
+            { name: 'David DeCoste', email: 'David.DeCoste@mahouse.gov' },
+            { name: 'Kip Diggs', email: 'Kip.Diggs@mahouse.gov' },
+            { name: 'Mindy Domb', email: 'mindy.domb@mahouse.gov' },
+            { name: 'Kate Donaghue', email: 'Kate.Donaghue@mahouse.gov' },
+            { name: 'Daniel Donahue', email: 'Daniel.Donahue@mahouse.gov' },
+            { name: 'Paul Donato', email: 'Paul.Donato@mahouse.gov' },
+            { name: 'Michelle DuBois', email: 'Michelle.DuBois@mahouse.gov' },
+            { name: 'Patricia Duffy', email: 'Patricia.Duffy@mahouse.gov' },
+            { name: 'Rodney Elliott', email: 'Rodney.Elliott@mahouse.gov' },
+            { name: 'Tricia Farley-Bouvier', email: 'Tricia.Farley-Bouvier@mahouse.gov' },
+            { name: 'Kimberly Ferguson', email: 'Kimberly.Ferguson@mahouse.gov' },
+            { name: 'Lisa Field', email: 'Lisa.Field@mahouse.gov' },
+            { name: 'Michael Finn', email: 'Michael.Finn@mahouse.gov' },
+            { name: 'Carole Fiola', email: 'Carole.Fiola@mahouse.gov' },
+            { name: 'Christopher Flanagan', email: 'Christopher.Flanagan@mahouse.gov' },
+            { name: 'Brandy Fluker-Reid', email: 'Brandy.FlukerReid@mahouse.gov' },
+            { name: 'Paul Frost', email: 'Paul.Frost@mahouse.gov' },
+            { name: 'Dennis Gallagher', email: 'Dennis.Gallagher@mahouse.gov' },
+            { name: 'William Galvin', email: 'William.Galvin@mahouse.gov' },
+            { name: 'Sean Garballey', email: 'Sean.Garballey@mahouse.gov' },
+            { name: 'Judith Garcia', email: 'Judith.Garcia@mahouse.gov' },
+            { name: 'Colleen Garry', email: 'Colleen.Garry@mahouse.gov' },
+            { name: 'John Gaskey', email: 'John.Gaskey@mahouse.gov' },
+            { name: 'Carmine Gentile', email: 'carmine.gentile@mahouse.gov' },
+            { name: 'Jessica Giannino', email: 'Jessica.Giannino@mahouse.gov' },
+            { name: 'Homar Gomez', email: 'Homar.Gomez@mahouse.gov' },
+            { name: 'Carlos Gonzalez', email: 'Carlos.Gonzalez@mahouse.gov' },
+            { name: 'Kenneth Gordon', email: 'Ken.Gordon@mahouse.gov' },
+            { name: 'Danielle Gregoire', email: 'Danielle.Gregoire@mahouse.gov' },
+            { name: 'Richard Haggerty', email: 'richard.haggerty@mahouse.gov' },
+            { name: 'Ryan Hamilton', email: 'Ryan.Hamilton@mahouse.gov' },
+            { name: 'James Hawkins', email: 'james.hawkins@mahouse.gov' },
+            { name: 'Christopher Hendricks', email: 'Chris.Hendricks@mahouse.gov' },
+            { name: 'Natalie Higgins', email: 'Natalie.Higgins@mahouse.gov' },
+            { name: 'Kate Hogan', email: 'Kate.Hogan@mahouse.gov' },
+            { name: 'Russell Holmes', email: 'Russell.Holmes@mahouse.gov' },
+            { name: 'Kevin Honan', email: 'Kevin.Honan@mahouse.gov' },
+            { name: 'Tara Hong', email: 'Tara.Hong@mahouse.gov' },
+            { name: 'Vanna Howard', email: 'Vanna.Howard@mahouse.gov' },
+            { name: 'Steven Howitt', email: 'Steven.Howitt@mahouse.gov' },
+            { name: 'Daniel Hunt', email: 'Daniel.Hunt@mahouse.gov' },
+            { name: 'Bradley Jones', email: 'Bradley.Jones@mahouse.gov' },
+            { name: 'Hannah Kane', email: 'Hannah.Kane@mahouse.gov' },
+            { name: 'Kristin Kassner', email: 'Kristin.Kassner@mahouse.gov' },
+            { name: 'Patrick Kearney', email: 'patrick.kearney@mahouse.gov' },
+            { name: 'Mary Keefe', email: 'Mary.Keefe@mahouse.gov' },
+            { name: 'Sally Kerans', email: 'Sally.Kerans@mahouse.gov' },
+            { name: 'Meghan Kilcoyne', email: 'meghan.kilcoyne@mahouse.gov' },
+            { name: 'Michael Kushmerek', email: 'Michael.Kushmerek@mahouse.gov' },
+            { name: 'Kathleen LaNatra', email: 'kathleen.lanatra@mahouse.gov' },
+            { name: 'John Lawn', email: 'John.Lawn@mahouse.gov' },
+            { name: 'David LeBoeuf', email: 'david.leboeuf@mahouse.gov' },
+            { name: 'Jack Lewis', email: 'Jack.Lewis@mahouse.gov' },
+            { name: 'David Linsky', email: 'David.Linsky@mahouse.gov' },
+            { name: 'Kate Lipper-Garabedian', email: 'kate.lipper-garabedian@mahouse.gov' },
+            { name: 'Jay Livingstone', email: 'Jay.Livingstone@mahouse.gov' },
+            { name: 'Marc Lombardo', email: 'Marc.Lombardo@mahouse.gov' },
+            { name: 'Hadley Luddy', email: 'Hadley.Luddy@mahouse.gov' },
+            { name: 'William MacGregor', email: 'bill.macgregor@mahouse.gov' },
+            { name: 'Adrian Madaro', email: 'Adrian.Madaro@mahouse.gov' },
+            { name: 'John Mahoney', email: 'John.Mahoney@mahouse.gov' },
+            { name: 'Ronald Mariano', email: 'Ronald.Mariano@mahouse.gov' },
+            { name: 'Christopher Markey', email: 'Christopher.Markey@mahouse.gov' },
+            { name: 'John Marsi', email: 'John.Marsi@mahouse.gov' },
+            { name: 'Joseph McGonagle', email: 'Joseph.McGonagle@mahouse.gov' },
+            { name: 'Joseph McKenna', email: 'joseph.mckenna@mahouse.gov' },
+            { name: 'Paul McMurtry', email: 'Paul.McMurtry@mahouse.gov' },
+            { name: 'Rita Mendes', email: 'Rita.Mendes@mahouse.gov' },
+            { name: 'Joan Meschino', email: 'Joan.Meschino@mahouse.gov' },
+            { name: 'Aaron Michlewitz', email: 'Aaron.M.Michlewitz@mahouse.gov' },
+            { name: 'Thomas Moakley', email: 'Thomas.Moakley@mahouse.gov' },
+            { name: 'Samantha Montano', email: 'Samantha.Montano@mahouse.gov' },
+            { name: 'Frank Moran', email: 'Frank.Moran@mahouse.gov' },
+            { name: 'John Moran', email: 'john.moran@mahouse.gov' },
+            { name: 'Michael Moran', email: 'Michael.Moran@mahouse.gov' },
+            { name: 'David Muradian', email: 'David.Muradian@mahouse.gov' },
+            { name: 'James Murphy', email: 'James.Murphy@mahouse.gov' },
+            { name: 'Brian Murray', email: 'Brian.Murray@mahouse.gov' },
+            { name: 'Tram Nguyen', email: 'tram.nguyen@mahouse.gov' },
+            { name: "James O'Day", email: "James.O'Day@mahouse.gov" },
+            { name: 'Norman Orrall', email: 'norman.orrall@mahouse.gov' },
+            { name: 'Steven Ouellette', email: 'Steve.Ouellette@mahouse.gov' },
+            { name: 'Steven Owens', email: 'Steven.Owens@mahouse.gov' },
+            { name: 'Francisco Paulino', email: 'Francisco.Paulino@mahouse.gov' },
+            { name: 'Kelly Pease', email: 'Kelly.Pease@mahouse.gov' },
+            { name: 'Alice Peisch', email: 'Alice.Peisch@mahouse.gov' },
+            { name: 'Edward Philips', email: 'Edward.Philips@mahouse.gov' },
+            { name: 'Bridget Plouffe', email: 'Bridget.Plouffe@mahouse.gov' },
+            { name: 'Angelo Puppolo', email: 'Angelo.Puppolo@mahouse.gov' },
+            { name: 'Adrianne Ramos', email: 'Adrianne.Ramos@mahouse.gov' },
+            { name: 'Orlando Ramos', email: 'Orlando.Ramos@mahouse.gov' },
+            { name: 'Sean Reid', email: 'Sean.Reid@mahouse.gov' },
+            { name: 'Estela Reyes', email: 'Estela.Reyes@mahouse.gov' },
+            { name: 'David Robertson', email: 'david.robertson@mahouse.gov' },
+            { name: 'David Rogers', email: 'Dave.Rogers@mahouse.gov' },
+            { name: 'John Rogers', email: 'John.Rogers@mahouse.gov' },
+            { name: 'Jeffrey Roy', email: 'Jeffrey.Roy@mahouse.gov' },
+            { name: 'Daniel Ryan', email: 'Dan.Ryan@mahouse.gov' },
+            { name: 'Lindsay Sabadosa', email: 'lindsay.sabadosa@mahouse.gov' },
+            { name: 'Amy Sangiolo', email: 'Amy.Sangiolo@mahouse.gov' },
+            { name: 'Aaron Saunders', email: 'Aaron.Saunders@mahouse.gov' },
+            { name: 'Adam Scanlon', email: 'Adam.Scanlon@mahouse.gov' },
+            { name: 'Margaret Scarsdale', email: 'Margaret.Scarsdale@mahouse.gov' },
+            { name: 'Greg Schwartz', email: 'Greg.Schwartz@mahouse.gov' },
+            { name: 'Danillo Sena', email: 'Danillo.Sena@mahouse.gov' },
+            { name: 'Dawne Shand', email: 'Dawne.Shand@mahouse.gov' },
+            { name: 'Alan Silvia', email: 'Alan.Silvia@mahouse.gov' },
+            { name: 'Todd Smola', email: 'Todd.Smola@mahouse.gov' },
+            { name: 'Michael Soter', email: 'michael.soter@mahouse.gov' },
+            { name: 'Priscila Sousa', email: 'Priscila.Sousa@mahouse.gov' },
+            { name: 'Thomas Stanley', email: 'Thomas.Stanley@mahouse.gov' },
+            { name: 'Alyson Sullivan-Almeida', email: 'alyson.sullivan@mahouse.gov' },
+            { name: 'Kenneth Sweezey', email: 'Ken.Sweezey@mahouse.gov' },
+            { name: 'Mark Sylvia', email: 'Mark.Sylvia@mahouse.gov' },
+            { name: 'Joshua Tarsky', email: 'Joshua.Tarsky@mahouse.gov' },
+            { name: 'Justin Thurber', email: 'Justin.Thurber@mahouse.gov' },
+            { name: 'Jeffrey Turco', email: 'Jeffrey.Turco@mahouse.gov' },
+            { name: 'Chynah Tyler', email: 'Chynah.Tyler@mahouse.gov' },
+            { name: 'Steven Ultrino', email: 'Steven.Ultrino@mahouse.gov' },
+            { name: 'Erika Uyterhoeven', email: 'Erika.Uyterhoeven@mahouse.gov' },
+            { name: 'Andres Vargas', email: 'andy.vargas@mahouse.gov' },
+            { name: 'Marcus Vaughn', email: 'Marcus.Vaughn@mahouse.gov' },
+            { name: 'David Vieira', email: 'David.Vieira@mahouse.gov' },
+            { name: 'Tommy Vitolo', email: 'tommy.vitolo@mahouse.gov' },
+            { name: 'Thomas Walsh', email: 'Thomas.Walsh@mahouse.gov' },
+            { name: 'Richard Wells', email: 'Richard.Wells@mahouse.gov' },
+            { name: 'Susannah Whipps', email: 'Susannah.Whipps@mahouse.gov' },
+            { name: 'Bud Williams', email: 'Bud.Williams@mahouse.gov' },
+            { name: 'Donald Wong', email: 'Donald.Wong@mahouse.gov' },
+            { name: 'Christopher Worrell', email: 'Christopher.Worrell@mahouse.gov' },
+            { name: 'Steven Xiarhos', email: 'Steven.Xiarhos@mahouse.gov' },
+            { name: 'Jonathan Zlotnik', email: 'Jon.Zlotnik@mahouse.gov' }
+        ];
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function getName() {
+            const n = document.getElementById('name').value.trim();
+            if (!n) {
+                document.getElementById('name').focus();
+                document.getElementById('name').style.borderColor = '#e85d3a';
+                showToast('Please enter your name first');
+                return null;
+            }
+            document.getElementById('name').style.borderColor = '#d1d5db';
+            return n;
+        }
+
+        function getAddress() {
+            const street = document.getElementById('street').value.trim();
+            const city = document.getElementById('city').value.trim();
+            if (!street && !city) return '';
+            const parts = [street, city, 'MA'].filter(Boolean);
+            return parts.join(', ');
+        }
+
+        function replaceAddress(text) {
+            const addr = getAddress();
+            if (addr) {
+                return text
+                    .replace('[YOUR ADDRESS]', addr)
+                    .replace('[ADDR_SIG]', addr);
+            }
+            return text
+                .replace('. My address is [YOUR ADDRESS]', '')
+                .replace(' My address is [YOUR ADDRESS].', '')
+                .replace('\n[ADDR_SIG]', '');
+        }
+
+        function personalizeForChair(body, name) {
+            return replaceAddress(body.replace('[YOUR NAME]', name));
+        }
+
+        function personalizeForSenator(contact, body, name) {
+            const last = contact.name.split(' ').pop();
+            return replaceAddress(body
+                .replace('[Senator [LAST NAME]]', `${contact.title} ${last}`)
+                .replace('[YOUR NAME]', name));
+        }
+
+        function personalizeForCommittee(contact, name) {
+            const last = contact.name.split(' ').pop();
+            const body = chairTemplate
+                .replace('Dear Senator Rodrigues,', `Dear Senator ${last},`)
+                .replace('writing to you as the Chair of the Senate Committee on Ways and Means', 'writing to you as a member of the Senate Committee on Ways and Means')
+                .replace('[YOUR NAME]', name);
+            return replaceAddress(body);
+        }
+
+        function personalizeForSponsorThankYou(contact, name) {
+            const last = contact.name.split(' ').pop();
+            const title = contact.title;
+            const addr = getAddress();
+            const addrLine = addr ? `\n${addr}` : '';
+            return `Dear ${title} ${last},
+
+I am a Massachusetts resident and I want to thank you for your support of S922, An Act Relative to a Bean New Deal.
+
+As a cosponsor of this important legislation, your leadership is making a real difference. This bill would expand access to plant-based protein in public institutions and include plant-based education in culinary programs - measures that benefit public health, the environment, and taxpayers.
+
+Thank you for championing this cause. Please continue to push for S922 to move successfully through the Senate Committee on Ways and Means.
+
+Respectfully,
+${name}${addrLine}`;
+        }
+
+        function openMailto(email, subject, body) {
+            const enc = email.replace(/&/g, '%26');
+            window.location.href = `mailto:${enc}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function expandCommitteeMembers() {
+            document.getElementById('committeeMembers').classList.add('expanded');
+        }
+
+        function markEmailed(btn, last) {
+            btn.closest('.contact-card').classList.add('emailed');
+            btn.textContent = 'Emailed ' + last;
+        }
+
+        function emailChair() {
+            const name = getName();
+            if (!name) return;
+            const subject = 'Support for S922 - An Act Relative to a Bean New Deal';
+            const body = personalizeForChair(chairTemplate, name);
+            openMailto(chair.email, subject, body);
+            const btn = document.querySelector('#chairSection .btn-primary');
+            markEmailed(btn, 'Rodrigues');
+            expandCommitteeMembers();
+            showToast('Opening email to Sen. Rodrigues');
+        }
+
+        function emailContact(group, index) {
+            const name = getName();
+            if (!name) return;
+            const c = contactGroups[group][index];
+            const subject = 'Support for S922 - An Act Relative to a Bean New Deal';
+            const body = personalizeForCommittee(c, name);
+            openMailto(c.email, subject, body);
+            const sid = group === 'leadership' ? 'leadershipSection' : 'committeeMembers';
+            const cards = document.getElementById(sid).querySelectorAll('.contact-card');
+            markEmailed(cards[index].querySelector('.btn-primary'), c.name.split(' ').pop());
+            showToast('Opening email to ' + c.name);
+        }
+
+        function emailSponsor() {
+            const name = getName();
+            if (!name) return;
+            const subject = 'Thank You for Sponsoring S922 - The Bean New Deal';
+            const addr = getAddress();
+            const addrLine = addr ? `\n${addr}` : '';
+            const body = `Dear Senator Creem,
+
+I am a Massachusetts resident and I want to sincerely thank you for filing and sponsoring S922, An Act Relative to a Bean New Deal.
+
+Your leadership on this issue is making a real difference. Requiring plant-based protein options in public institutions and including plant-based education in culinary programs are forward-thinking measures that benefit public health, the environment, and Massachusetts taxpayers.
+
+Thank you for championing this important cause. I hope to see S922 move successfully through the Senate Committee on Ways and Means.
+
+Respectfully,
+${name}${addrLine}`;
+            openMailto(sponsor.email, subject, body);
+            markEmailed(document.querySelector('.contact-card.sponsor .btn-primary'), 'Creem');
+            showToast('Opening email to Sen. Creem');
+        }
+
+        function emailCosponsor(index) {
+            const name = getName();
+            if (!name) return;
+            const c = cosponsors[index];
+            const subject = 'Thank You for Cosponsoring S922 - The Bean New Deal';
+            const body = personalizeForSponsorThankYou(c, name);
+            openMailto(c.email, subject, body);
+            const sponsorCards = document.querySelectorAll('.contact-card.sponsor');
+            markEmailed(sponsorCards[index + 1].querySelector('.btn-primary'), c.name.split(' ').pop());
+            showToast('Opening email to ' + c.name);
+        }
+
+        function adjustForRep(text) {
+            return text
+                .replace('encourage your colleagues to push S922 successfully through this committee',
+                         'support S922 and urge the Senate Committee on Ways and Means to report it favorably')
+                .replace('This bill is currently in the Senate Committee on Ways and Means. I am asking you to please',
+                         'This bill is currently in the Senate Committee on Ways and Means. I am asking you to please');
+        }
+
+        function emailSelectedLegislator(type) {
+            const name = getName();
+            if (!name) return;
+            const isSenator = type === 'senator';
+            const sel = document.getElementById(isSenator ? 'senatorSelect' : 'repSelect');
+            if (sel.value === '') { showToast('Please select your ' + (isSenator ? 'senator' : 'representative')); sel.focus(); return; }
+            const arr = isSenator ? allSenators : allReps;
+            const leg = arr[parseInt(sel.value)];
+            const title = isSenator ? 'Senator' : 'Representative';
+            const last = leg.name.split(' ').pop();
+            const subject = 'Your Constituent Supports S922 - An Act Relative to a Bean New Deal';
+            let body = replaceAddress(senatorTemplate
+                .replace('[Senator [LAST NAME]]', `${title} ${last}`)
+                .replace('[YOUR NAME]', name));
+            if (!isSenator) body = adjustForRep(body);
+            openMailto(leg.email, subject, body);
+            showToast('Opening email to ' + leg.name);
+        }
+
+        function emailLocalRep() {
+            const name = getName();
+            if (!name) return;
+            const title = document.getElementById('localTitle').value;
+            const last = document.getElementById('localLastName').value.trim();
+            const email = document.getElementById('localEmail').value.trim();
+            if (!last || !email) {
+                showToast('Please enter your legislator\'s last name and email');
+                if (!last) document.getElementById('localLastName').focus();
+                else document.getElementById('localEmail').focus();
+                return;
+            }
+            const subject = 'Your Constituent Supports S922 - An Act Relative to a Bean New Deal';
+            let body = replaceAddress(senatorTemplate
+                .replace('[Senator [LAST NAME]]', `${title} ${last}`)
+                .replace('[YOUR NAME]', name));
+            if (title === 'Representative') body = adjustForRep(body);
+            openMailto(email, subject, body);
+            showToast('Opening email to ' + title + ' ' + last);
+        }
+
+        function populateDropdowns() {
+            const senSel = document.getElementById('senatorSelect');
+            senSel.innerHTML = '<option value="">-- Select your senator --</option>';
+            allSenators.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = s.name; senSel.appendChild(o); });
+            const repSel = document.getElementById('repSelect');
+            repSel.innerHTML = '<option value="">-- Select your representative --</option>';
+            allReps.forEach((s, i) => { const o = document.createElement('option'); o.value = i; o.textContent = s.name; repSel.appendChild(o); });
+        }
+        populateDropdowns();
+        refreshTemplate();
+
+        document.getElementById('street').addEventListener('input', refreshTemplate);
+        document.getElementById('city').addEventListener('input', refreshTemplate);
+
+        function toggleExpand(id) {
+            document.getElementById(id).classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
